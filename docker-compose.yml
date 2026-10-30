@@ -1,0 +1,43 @@
+name: smartservice-agent
+services:
+  mysql:
+    image: mysql:8.0.40
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local_root_change_me}
+      MYSQL_DATABASE: smartservice
+      MYSQL_USER: smartservice
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-local_app_change_me}
+      TZ: Asia/Shanghai
+    ports: ["127.0.0.1:3306:3306"]
+    volumes: ["mysql-data:/var/lib/mysql", "./sql:/docker-entrypoint-initdb.d:ro"]
+    healthcheck: {test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"], interval: 10s, timeout: 5s, retries: 15}
+  redis:
+    image: redis:7.4.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports: ["127.0.0.1:6379:6379"]
+    volumes: ["redis-data:/data"]
+    healthcheck: {test: ["CMD", "redis-cli", "ping"], interval: 10s, timeout: 3s, retries: 10}
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.18
+    environment: {ETCD_AUTO_COMPACTION_MODE: revision, ETCD_AUTO_COMPACTION_RETENTION: "1000", ETCD_QUOTA_BACKEND_BYTES: "4294967296", ETCD_SNAPSHOT_COUNT: "50000"}
+    command: ["etcd", "--advertise-client-urls=http://etcd:2379", "--listen-client-urls=http://0.0.0.0:2379", "--data-dir=/etcd"]
+    volumes: ["etcd-data:/etcd"]
+    healthcheck: {test: ["CMD", "etcdctl", "endpoint", "health"], interval: 10s, timeout: 5s, retries: 10}
+  minio:
+    # Milvus 官方镜像镜像源；原 minio/minio 仓库已停止提供此固定标签。
+    image: milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
+    environment: {MINIO_ACCESS_KEY: minioadmin, MINIO_SECRET_KEY: minioadmin}
+    command: ["minio", "server", "/minio_data", "--console-address", ":9001"]
+    volumes: ["minio-data:/minio_data"]
+    healthcheck: {test: ["CMD", "mc", "ready", "local"], interval: 10s, timeout: 5s, retries: 10}
+  milvus:
+    image: milvusdb/milvus:v2.4.17
+    command: ["milvus", "run", "standalone"]
+    environment: {ETCD_ENDPOINTS: etcd:2379, MINIO_ADDRESS: minio:9000}
+    ports: ["127.0.0.1:19530:19530"]
+    volumes: ["milvus-data:/var/lib/milvus"]
+    depends_on:
+      etcd: {condition: service_healthy}
+      minio: {condition: service_healthy}
+    healthcheck: {test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"], interval: 15s, timeout: 5s, retries: 20}
+volumes: {mysql-data: {}, redis-data: {}, etcd-data: {}, minio-data: {}, milvus-data: {}}

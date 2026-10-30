@@ -1,0 +1,62 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  config:
+    # IntelliJ IDEA does not load .env automatically. Import it when present;
+    # operating-system environment variables still have higher priority.
+    import: optional:file:.env[.properties]
+  application:
+    name: smartservice-agent
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:smartservice}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${MYSQL_USERNAME:smartservice}
+    password: ${MYSQL_PASSWORD:change_me}
+  data.redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    timeout: 2s
+  ai:
+    openai:
+      api-key: ${AI_API_KEY:stage-a-placeholder}
+      base-url: ${AI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode}
+      chat:
+        completions-path: ${AI_CHAT_PATH:/v1/chat/completions}
+        options:
+          model: ${AI_CHAT_MODEL:qwen-plus}
+          temperature: 0.2
+      embedding:
+        embeddings-path: ${AI_EMBEDDING_PATH:/v1/embeddings}
+        options:
+          model: ${AI_EMBEDDING_MODEL:text-embedding-v4}
+    vectorstore.milvus:
+      client:
+        host: ${MILVUS_HOST:localhost}
+        port: ${MILVUS_PORT:19530}
+      database-name: default
+      collection-name: ${MILVUS_COLLECTION:smartservice_knowledge}
+      embedding-dimension: ${EMBEDDING_DIMENSION:1024}
+      index-type: IVF_FLAT
+      metric-type: COSINE
+      initialize-schema: true
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    default-enum-type-handler: org.apache.ibatis.type.EnumTypeHandler
+management.endpoints.web.exposure.include: health,info
+management.endpoint.health.show-details: when_authorized
+app:
+  rate-limit:
+    limit: ${CHAT_RATE_LIMIT:20}
+    window-seconds: 60
+  ai.memory.max-messages: 20
+  knowledge:
+    location: file:${KNOWLEDGE_DIR:./knowledge}/*.md
+    chunk-size: 900
+    chunk-overlap: 120
+    top-k: 5
+    similarity-threshold: 0.65
+    embedding-dimension: ${EMBEDDING_DIMENSION:1024}
+logging.pattern.level: "%5p [requestId=%X{requestId:-}]"
