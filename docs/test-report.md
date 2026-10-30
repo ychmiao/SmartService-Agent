@@ -1,6 +1,6 @@
 # 测试报告
 
-日期：2026-10-30。阶段：B（主要验证完成）。
+日期：2026-10-30。阶段：B（全量回归通过）。
 
 ## 已通过
 
@@ -31,9 +31,9 @@
 - MySQL 8.0.40、Redis 7.4.2-alpine、Milvus 2.4.17、etcd 3.5.18。
 - MinIO 使用 `milvusdb/minio:RELEASE.2024-12-18T13-15-44Z`。
 
-## 尚未执行
+## 最新全量回归
 
-Docker Desktop 短暂重启后已恢复；前端订单、聊天、工单页面已完成复测。此前 Maven 重跑曾受本机仓库权限影响，因此仍以已记录的 38/38 单元测试通过结果为准，建议后续在权限稳定的终端再完整复跑一次。
+2026-10-30 18:26（Asia/Shanghai）完成最新代码全量回归：38 个单元测试和 9 个真实依赖集成测试全部通过，共 47/47，0 failure、0 error、0 skipped。集成测试覆盖 MySQL、Redis、Milvus 与真实 Qwen Embedding。
 
 ## 阶段 B 修复记录
 
@@ -50,4 +50,4 @@ Docker Desktop 短暂重启后已恢复；前端订单、聊天、工单页面�
 
 ## 收尾复测说明
 
-Docker Desktop 已恢复，前端与真实 Agent 工单链路已重新验证。当前 `target/surefire-reports` 中共有 47 个成功测试结果：38 个单元测试及 9 个真实依赖集成测试，均为 0 failure、0 error、0 skipped。最新 `.env` 自动导入修改已单独完成 Maven 编译，并通过临时实例健康检查与真实 MySQL 连接验证；尚未在该修改后使用一条命令重新运行全部 47 个测试。
+Docker Desktop 已恢复，前端与真实 Agent 工单链路已重新验证。最新 `.env` 自动导入修改已包含在本次全量回归中；`target/surefire-reports` 记录了全部 47 个成功结果。
