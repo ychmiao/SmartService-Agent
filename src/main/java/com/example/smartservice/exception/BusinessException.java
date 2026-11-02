@@ -1,3 +1,4 @@
+// 用业务错误码和 HTTP 状态描述可识别的失败原因。
 package com.example.smartservice.exception;
 
 import org.springframework.http.HttpStatus;

@@ -1,3 +1,4 @@
+// 使用参数化 SQL 查询用户的课程订单。
 package com.example.smartservice.mapper;
 
 import com.example.smartservice.entity.CourseOrder;

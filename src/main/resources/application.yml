@@ -1,3 +1,4 @@
+# 集中配置数据库、模型、向量检索、聊天记忆和限流参数。
 server:
   port: ${SERVER_PORT:8080}
   error:

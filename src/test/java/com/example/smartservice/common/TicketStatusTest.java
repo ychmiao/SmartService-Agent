@@ -1,3 +1,4 @@
+// 检查合法工单处理路径与终态限制。
 package com.example.smartservice.common;
 
 import static org.junit.jupiter.api.Assertions.*;

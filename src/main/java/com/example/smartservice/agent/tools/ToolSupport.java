@@ -1,3 +1,4 @@
+// 从本次工具调用的上下文读取用户编号和请求标识。
 package com.example.smartservice.agent.tools;
 
 import org.springframework.ai.chat.model.ToolContext;

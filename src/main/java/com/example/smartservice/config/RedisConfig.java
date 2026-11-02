@@ -1,3 +1,4 @@
+// 将类路径下的限流脚本注册为可通过 Redis 客户端执行的对象。
 package com.example.smartservice.config;
 
 import java.util.List;

@@ -1,3 +1,4 @@
+// 管理草稿去重、归属校验与状态迁移，在同一事务内写入工单事件。
 package com.example.smartservice.service.impl;
 
 import com.example.smartservice.common.TicketStatus;

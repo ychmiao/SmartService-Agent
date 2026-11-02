@@ -1,3 +1,4 @@
+// 集中定义每种工单状态允许进入的下一状态。
 package com.example.smartservice.common;
 
 import java.util.EnumSet;

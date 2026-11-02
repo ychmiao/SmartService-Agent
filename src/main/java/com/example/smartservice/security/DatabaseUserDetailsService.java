@@ -1,3 +1,4 @@
+// 将数据库账户转换成 Spring Security 使用的登录主体。
 package com.example.smartservice.security;
 
 import com.example.smartservice.entity.AppUser;

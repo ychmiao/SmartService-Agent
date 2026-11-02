@@ -1,3 +1,4 @@
+// 为聊天客户端配置进程内的窗口记忆，按会话标识读取历史消息。
 package com.example.smartservice.config;
 
 import org.springframework.ai.chat.client.ChatClient;

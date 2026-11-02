@@ -1,3 +1,4 @@
+// 定义客服回答规则及允许模型准备工单草稿的条件。
 package com.example.smartservice.agent;
 
 public final class AgentSystemPrompt {

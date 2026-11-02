@@ -1,3 +1,4 @@
+-- 以订单、工单和事件表保存业务数据，以文档和分块表跟踪知识索引。
 CREATE DATABASE IF NOT EXISTS smartservice CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE smartservice;
 CREATE TABLE IF NOT EXISTS app_user (

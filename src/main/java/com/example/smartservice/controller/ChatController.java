@@ -1,3 +1,4 @@
+// 从登录身份取得用户编号，再把聊天请求交给智能客服服务。
 package com.example.smartservice.controller;
 
 import com.example.smartservice.agent.AgentChatService;

@@ -1,3 +1,4 @@
+// 读写工单，更新状态时同时核对原状态和版本号。
 package com.example.smartservice.mapper;
 
 import com.example.smartservice.common.TicketStatus;

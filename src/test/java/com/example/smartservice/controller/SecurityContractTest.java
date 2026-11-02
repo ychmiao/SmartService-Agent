@@ -1,3 +1,4 @@
+// 检查匿名请求与普通用户访问管理员接口时的权限边界。
 package com.example.smartservice.controller;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;

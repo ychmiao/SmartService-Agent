@@ -1,3 +1,4 @@
+// 将按用户限流的拦截器绑定到聊天接口。
 package com.example.smartservice.config;
 
 import org.springframework.context.annotation.Configuration;

@@ -1,3 +1,4 @@
+// 核对前端调用的接口路径和聊天请求字段。
 package com.example.smartservice.controller;
 
 import static org.junit.jupiter.api.Assertions.*;

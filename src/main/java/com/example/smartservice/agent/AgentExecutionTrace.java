@@ -1,3 +1,4 @@
+// 记录一次同步对话中执行过的工具；请求结束时清理线程上的状态。
 package com.example.smartservice.agent;
 
 import java.util.*;

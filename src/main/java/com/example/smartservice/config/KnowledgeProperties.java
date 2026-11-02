@@ -1,3 +1,4 @@
+// 将配置文件中的分块大小、检索阈值及向量维度绑定为参数。
 package com.example.smartservice.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;

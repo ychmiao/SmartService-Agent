@@ -1,3 +1,4 @@
+// 向模型提供本人订单列表和按订单号查询的入口。
 package com.example.smartservice.agent.tools;
 
 import com.example.smartservice.agent.AgentExecutionTrace;

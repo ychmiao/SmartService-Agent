@@ -1,3 +1,4 @@
+// 将提示词、会话记忆和工具交给模型，认证用户编号通过工具上下文传递。
 package com.example.smartservice.agent;
 
 import com.example.smartservice.agent.tools.*;

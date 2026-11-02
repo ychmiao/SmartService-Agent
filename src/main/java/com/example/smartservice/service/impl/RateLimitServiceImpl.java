@@ -1,3 +1,4 @@
+// 按用户和固定时间窗口生成计数键，在 Redis 中原子判断请求额度。
 package com.example.smartservice.service.impl;
 
 import com.example.smartservice.dto.response.RateLimitResult;

@@ -1,3 +1,4 @@
+// 定义工单草稿、确认、查询和后台状态维护操作。
 package com.example.smartservice.service;
 
 import com.example.smartservice.common.TicketStatus;

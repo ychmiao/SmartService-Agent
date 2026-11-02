@@ -1,3 +1,4 @@
+// 为请求日志和响应附上同一追踪编号，便于关联排查。
 package com.example.smartservice.config;
 
 import jakarta.servlet.*;

@@ -1,3 +1,4 @@
+// 按用户隔离会话，把模型回答与工具实际返回的草稿编号、来源合并。
 package com.example.smartservice.agent;
 
 import com.example.smartservice.dto.request.ChatRequest;

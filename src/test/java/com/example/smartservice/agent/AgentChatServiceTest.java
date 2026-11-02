@@ -1,3 +1,4 @@
+// 检查模型回答的封装、跨用户会话隔离和模型异常处理。
 package com.example.smartservice.agent;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,3 +1,4 @@
+// 提供知识重建和工单状态维护的管理员入口。
 package com.example.smartservice.controller;
 
 import com.example.smartservice.common.ApiResponse;

@@ -1,3 +1,4 @@
+// 将检索到的文本上下文与去重后的来源一起返回。
 package com.example.smartservice.dto.response;
 
 import java.util.List;

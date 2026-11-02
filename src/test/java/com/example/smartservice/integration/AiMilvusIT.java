@@ -1,3 +1,4 @@
+// 使用实际模型和向量库检查维度、增量索引与检索来源。
 package com.example.smartservice.integration;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,3 +1,4 @@
+// 模型可以准备草稿和查询状态，用户通过独立接口确认提交。
 package com.example.smartservice.agent.tools;
 
 import com.example.smartservice.agent.AgentExecutionTrace;

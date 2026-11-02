@@ -1,3 +1,4 @@
+// 检查窗口记忆能保留多轮消息并隔离不同用户。
 package com.example.smartservice.agent;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,3 +1,4 @@
+// 通过数据库检查草稿确认后保存的状态和审计事件。
 package com.example.smartservice.integration;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,3 +1,4 @@
+// 按内容摘要增量索引知识文件，并把语义检索结果整理为带来源的上下文。
 package com.example.smartservice.service.impl;
 
 import com.example.smartservice.config.KnowledgeProperties;

@@ -1,3 +1,4 @@
+// 覆盖草稿幂等、并发确认、审计和状态校验分支。
 package com.example.smartservice.service;
 
 import static org.junit.jupiter.api.Assertions.*;

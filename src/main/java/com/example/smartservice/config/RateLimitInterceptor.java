@@ -1,3 +1,4 @@
+// 在请求进入聊天控制器前检查用户额度，超限时返回重试提示。
 package com.example.smartservice.config;
 
 import com.example.smartservice.dto.response.RateLimitResult;

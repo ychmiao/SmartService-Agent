@@ -1,3 +1,4 @@
+// 按用户名加载认证需要的账户记录。
 package com.example.smartservice.mapper;
 
 import com.example.smartservice.entity.AppUser;

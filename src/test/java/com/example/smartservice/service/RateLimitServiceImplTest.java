@@ -1,3 +1,4 @@
+// 检查限流脚本结果的转换及 Redis 不可用时的处理。
 package com.example.smartservice.service;
 
 import static org.junit.jupiter.api.Assertions.*;

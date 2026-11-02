@@ -1,3 +1,4 @@
+// 维护知识文件摘要与向量分块编号的映射。
 package com.example.smartservice.mapper;
 
 import com.example.smartservice.entity.KnowledgeDocumentRecord;

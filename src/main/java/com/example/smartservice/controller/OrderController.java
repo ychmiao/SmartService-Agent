@@ -1,3 +1,4 @@
+// 将订单查询限制在当前登录用户的业务范围内。
 package com.example.smartservice.controller;
 
 import com.example.smartservice.common.ApiResponse;

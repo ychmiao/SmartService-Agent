@@ -1,3 +1,4 @@
+// 通过后端接口发送消息、展示知识来源，并由用户点击按钮确认草稿。
 (()=>{let auth=null;const conversationId=crypto.randomUUID();const $=s=>document.querySelector(s);const views=['chat','orders','tickets'];
 const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)};
 async function api(path,opt={}){if(!auth)throw new Error('请先登录');const h={Authorization:'Basic '+btoa(unescape(encodeURIComponent(auth.user+':'+auth.password))),...opt.headers};if(opt.body)h['Content-Type']='application/json';const r=await fetch(path,{...opt,headers:h,credentials:'same-origin'});let body={};try{body=await r.json()}catch{}if(!r.ok){if(r.status===401)logout();throw new Error(body.error?.message||({429:'请求过于频繁',403:'无权访问'}[r.status])||'请求失败')}return body.data}

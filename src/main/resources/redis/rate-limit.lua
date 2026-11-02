@@ -1,3 +1,4 @@
+-- KEYS[1] 是当前用户在本窗口的计数键；ARGV[1] 是额度上限，ARGV[2] 是键的有效秒数。
 local current = redis.call('INCR', KEYS[1])
 if current == 1 then redis.call('EXPIRE', KEYS[1], ARGV[2]) end
 local ttl = redis.call('TTL', KEYS[1])

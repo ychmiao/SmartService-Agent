@@ -1,3 +1,4 @@
+// 向量库连接和索引参数由应用配置交给 Spring AI 自动装配。
 package com.example.smartservice.config;
 
 import org.springframework.context.annotation.Configuration;

@@ -1,3 +1,4 @@
+// 把检索结果交给模型，同时记录命中的文档来源供前端展示。
 package com.example.smartservice.agent.tools;
 
 import com.example.smartservice.agent.AgentExecutionTrace;

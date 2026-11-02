@@ -1,3 +1,4 @@
+// 定义当前用户的订单列表与单笔查询能力。
 package com.example.smartservice.service;
 
 import com.example.smartservice.entity.CourseOrder;

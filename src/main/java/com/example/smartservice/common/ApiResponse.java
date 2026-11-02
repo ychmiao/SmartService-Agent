@@ -1,3 +1,4 @@
+// 统一封装成功数据、错误信息和响应时间。
 package com.example.smartservice.common;
 
 import java.time.Instant;

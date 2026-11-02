@@ -1,3 +1,4 @@
+// 将业务异常和参数校验错误转换为统一的接口响应。
 package com.example.smartservice.exception;
 
 import com.example.smartservice.common.ApiResponse;

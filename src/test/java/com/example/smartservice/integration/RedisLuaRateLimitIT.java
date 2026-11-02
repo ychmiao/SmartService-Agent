@@ -1,3 +1,4 @@
+// 使用 Redis 检查并发计数、用户隔离和窗口切换。
 package com.example.smartservice.integration;
 
 import static org.junit.jupiter.api.Assertions.*;

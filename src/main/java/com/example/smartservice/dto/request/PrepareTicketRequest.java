@@ -1,3 +1,4 @@
+// 携带关联订单、问题描述及草稿创建的幂等键。
 package com.example.smartservice.dto.request;
 
 import jakarta.validation.constraints.NotBlank;

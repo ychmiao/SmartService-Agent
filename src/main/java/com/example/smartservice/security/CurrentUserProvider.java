@@ -1,3 +1,4 @@
+// 从安全上下文取得当前用户，供控制器传递可信身份。
 package com.example.smartservice.security;
 
 import com.example.smartservice.exception.BusinessException;

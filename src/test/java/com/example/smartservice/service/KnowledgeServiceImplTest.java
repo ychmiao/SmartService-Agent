@@ -1,3 +1,4 @@
+// 覆盖知识检索结果、空结果、依赖故障及重叠分块。
 package com.example.smartservice.service;
 
 import static org.junit.jupiter.api.Assertions.*;

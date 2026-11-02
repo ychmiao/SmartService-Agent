@@ -1,3 +1,4 @@
+-- 初始化演示用户及其课程订单，方便对照不同用户的数据范围。
 USE smartservice;
 -- 演示密码均为 password（BCrypt）；仅用于本地演示，生产必须更换并启用 HTTPS。
 INSERT INTO app_user(username,password_hash,role) VALUES

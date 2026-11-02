@@ -1,3 +1,4 @@
+// 启动 Spring 应用并加载业务组件及数据访问配置。
 package com.example.smartservice;
 
 import org.mybatis.spring.annotation.MapperScan;

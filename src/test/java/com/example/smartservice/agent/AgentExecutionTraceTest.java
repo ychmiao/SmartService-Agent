@@ -1,3 +1,4 @@
+// 检查草稿编号来自执行记录，以及多个来源如何按顺序去重。
 package com.example.smartservice.agent;
 
 import static org.junit.jupiter.api.Assertions.*;

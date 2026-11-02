@@ -1,3 +1,4 @@
+// 追加工单审计事件，并按时间查询事件历史。
 package com.example.smartservice.mapper;
 
 import com.example.smartservice.entity.TicketEvent;

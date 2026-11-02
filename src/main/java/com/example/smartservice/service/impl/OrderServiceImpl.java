@@ -1,3 +1,4 @@
+// 查询单笔订单后核对所属用户，再向调用方返回订单。
 package com.example.smartservice.service.impl;
 
 import com.example.smartservice.entity.CourseOrder;

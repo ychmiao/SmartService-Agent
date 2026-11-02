@@ -1,3 +1,4 @@
+// 配置身份认证、公开资源以及管理员接口的访问规则。
 package com.example.smartservice.config;
 
 import com.example.smartservice.common.ApiResponse;
